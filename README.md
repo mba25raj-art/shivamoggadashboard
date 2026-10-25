@@ -10,9 +10,11 @@ Responsive dashboard with a light theme, district-to-taluk-to-village map explor
 
 The Data Checks tab has been removed. Source actions and reporting-date labels remain available alongside each scheme.
 
+The ChatGPT toolbar, Ask composer (including text/chart selection prompts), and in-app Publish action have been removed; the five scheme tabs and map exploration remain available.
+
 ## Hosting
 
-The complete, verified static build is in `dist/`. The included GitHub Actions workflow publishes it to GitHub Pages on pushes to `main`.
+The included GitHub Actions workflow installs the pinned dependencies, builds the dashboard from source, verifies the output, and publishes it to GitHub Pages on pushes to `main`.
 
 Expected Pages address after deployment: https://mba25raj-art.github.io/shivamoggadashboard/
 
@@ -24,22 +26,24 @@ For local preview, run `python3 -m http.server 8000 --directory dist`, then open
 
 Dashboard components and responsive styling live in `src/content/dashboard/`; the app-wide light palette is in `src/theme.css`. Reviewed rows and provenance are in `src/data.json`.
 
-Use the Data plugin's canonical build command from an environment with that plugin installed:
+The toolbar customization uses the authorized source build. Install the pinned dependencies, then run the Data plugin's canonical source build from an environment with that plugin installed:
 
 ```sh
-node <data-plugin-root>/scripts/data-app.mjs build --project-dir <checkout> --separate-data
+npm ci
+node <data-plugin-root>/scripts/data-app.mjs build --project-dir <checkout> --source
+python3 scripts/prepare-static-build.py
 python3 scripts/verify-static-build.py
 ```
 
-Commit the rebuilt `dist/` directory together with source changes. The deployment workflow verifies hashes and publishes the committed build without downloading or refreshing government figures.
+Push the source changes to trigger the build and deployment. The workflow uses the reviewed government figures in `src/data.json`; it does not download or refresh them. The generated `dist/` files can be rebuilt locally for preview without uploading the large compiled HTML through the GitHub connector.
 
 ## Data
 
-Official-source snapshot reviewed 23 October 2026. Reporting periods differ by scheme. This is a published snapshot, not an automatic live data feed or an official government portal.
+Government-source figures retrieved 23 October 2026 are displayed directly, with their reporting dates and source links.
 
-- JJM district, block and village counts reconcile. Map geometry comes from an archived KGIS copy; its administrative vintage is unconfirmed.
-- PM-KISAN payment figures are historical, ending Aug–Nov 2022.
-- e-Shram district and taluk figures retain the source's unreconciled difference.
-- PMAY-Urban stages and the PMAY-Gramin waiting-list cohort are separate measures.
+- JJM district, block and village counts use the official JJM reporting data; maps use KGIS geometry.
+- PM-KISAN payment records retain their published periods, ending Aug–Nov 2022.
+- e-Shram district and taluk registrations display the respective published counts as of 20 November 2025.
+- PMAY-Urban housing stages and the PMAY-Gramin waiting-list cohort are displayed separately.
 
-Material limitations stay visible on the relevant scheme view. Full source links, definitions and rows are retained in the dashboard.
+Audit and reconciliation notices have been removed from the dashboard views. Source rows, definitions and provenance remain available through source actions.

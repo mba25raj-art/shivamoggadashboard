@@ -16,3 +16,5 @@
 @media print{.sd-map-tools,.sd-selects,.sd-place-list input{display:none}.sd-map-layout{grid-template-columns:2fr 1fr}.sd-metrics{grid-template-columns:repeat(4,1fr)}.sd-check-grid{grid-template-columns:1fr 1fr}.sd-geography{break-inside:avoid}.sd-place-scroll{max-height:none}}
 
 .sd-location-summary.sd-unframed{border:0;padding:0;background:none}.sd-geography>div.sd-notice+div{margin-top:20px}.sd-selects select{max-width:210px}@media(max-width:760px){.sd-selects label{min-width:130px}.sd-selects select{max-width:none}}
+
+.sd-page-title { margin: 0 0 12px; font-size: clamp(1.3rem, 2.2vw, 1.8rem); font-weight: 650; color: var(--text-primary, #243d35); line-height: 1.25; }

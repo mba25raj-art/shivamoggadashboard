@@ -3647,3 +3647,8 @@ main[data-data-app-content="report"] .report-recommendations > p {
   .dashboard-ask-anchor[data-phase="compose"] .dashboard-ask-compose footer { animation: none !important; }
   .dashboard-ask-anchor[data-phase="compose"] .dashboard-ask-zero-state-heading { padding-inline: 0; }
 }
+
+/* User-requested toolbar removal; retain the scheme navigation at the top. */
+.dashboard-root { --dashboard-topbar-base-height: 0px !important; }
+.dashboard-topbar { min-height: 0 !important; }
+.dashboard-topbar .dashboard-tabs-inner { margin-top: 0; padding-top: 0; }

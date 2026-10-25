@@ -30,7 +30,6 @@ import { Dialog, MenuItem, Tooltip, useInputModality } from "./components/ui.jsx
 import { dataAppActionHref, submitDataAppAction } from "./data-app-actions.js";
 import { dataAppPromptLinkProps, openDataAppHandoff } from "./data-app-handoff.js";
 import { DataAppBlockLayoutContext, DataAppContext } from "./DataAppContext.jsx";
-import { canUseDashboardAsk } from "./dashboard-ask.js";
 import { dashboardTabId, dashboardTabSnapshot, dashboardView, drillDashboardView } from "./dashboard-view-state.js";
 import { dashboardUrlWithState, readDashboardUrlState, resolveDashboardUrlFilters } from "./dashboard-url-state.js";
 import {
@@ -886,11 +885,14 @@ export function DataAppShell({
     };
   }
   function actionHref(action, options, destination) {
+    // This public district dashboard has no in-app publishing workflow.
+    if (action === "sites") return null;
     if (buildBlocksAction(snapshot, action)) return null;
     try { return dataAppActionHref(action, actionContext(options), undefined, destination); }
     catch { return null; } // Click handling reports an unrepresentable view; never offer a partial link.
   }
   async function runAction(action, options = {}) {
+    if (action === "sites") return false;
     if (action === "handoff-preference-error") {
       setActionStatus("Your ChatGPT opening preference couldn't be saved in this browser.");
       return false;
@@ -1120,7 +1122,7 @@ export function DataAppShell({
       <DataAppBlockLayoutContext.Provider value={blockLayoutContext}>
         <DashboardAskProvider
           canEdit={ownerCanEdit}
-          enabled={canUseDashboardAsk({ canEdit: ownerCanEdit, mode })}
+          enabled={false}
           explorationEnabled={mode === "view"}
           dashboardTitle={appTitle}
           onStatus={setActionStatus}
